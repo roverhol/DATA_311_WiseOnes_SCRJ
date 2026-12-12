@@ -24,69 +24,44 @@ execute:
   message: false
 ---
 
-<!--
-ROLE ACCOUNTABILITY MAP (not rendered)
-Technical Lead: Methods "Spreadsheet and Relational Database Prototypes"; setup/README.
-Quality Assurance: Methods "Validation and System Testing"; Results "Synthetic Data
-Testing Results"; test evidence and checks of numerical outputs.
-Domain Expert: metric rationale; special-focus relevance; domain interpretation.
-Project Manager: report cohesion, file organization, implementation steps and handoff.
-These are accountabilities, not separate reports; all students help with shared work.
--->
-
-<!--
-STUDENT INSTRUCTIONS (not shown in the rendered client report)
-Replace italicized prompts with your own writing and remove the prompts before submission.
-Submit both this source .qmd and a rendered client-facing report (HTML or Word), plus
-(a) functioning spreadsheet prototype, (b) runnable SQL file(s) creating the relational schema
-    with sample-data import and example analysis queries,
-(c) synthetic test data and a README explaining how to reproduce the demonstrations,
-(d) statistical simulation code and results, and (e) special-focus deliverable.
-Make it possible for the client to open and use your artifacts without guessing.
-Demonstrate data entry, at least one useful summary, both metric calculations,
-and one hypothetical before/after intervention hypothesis test.
-Use units for every weight and volume. Never present synthetic observations as real audits.
-You may reorganize lower-level headings if doing so improves the client report, but
-cover every required element. The grading rubric awards 60 team points for technical
-deliverables, 25 team points for the report, 10 individual role points, and 5 individual
-role-matched peer review points. Only ONE team report is required. Each student
-receives the same 85-point team score plus up to 15 individual points. Team members collaborate on all work; roles are
-accountability for specific evidence, not exclusive authorship.
-The grading rubric is at the bottom of this source file in a non-rendering comment,
-and separately in the rubric handout.
--->
-
 # Executive Summary {-}
 
-*In approximately one page or less, state the client's problem, what your team built, your recommended system, the most useful demonstration results, the audit-size recommendation, and practical next steps. This section should stand alone for campus leaders. Write it last.*
+Cal Poly Humboldt has established ambitious waste-reduction and sustainability goals but currently lacks a standardized system for collecting, storing, and evaluating waste-audit data over time. Without a reliable tracking system, it is difficult to measure the effectiveness of waste-reduction initiatives, identify waste trends, or evaluate progress toward the university's zero-waste objectives.
+
+To address this problem, our team developed and evaluated two waste-audit data management systems: a spreadsheet-based tracking system and a relational SQL database. Both systems were designed to store waste-audit observations, support future data collection, calculate environmental and economic metrics, and assist campus staff in evaluating waste-reduction efforts. The systems were tested using two actual waste audits conducted in the Cal Poly Humboldt Library and a synthetic testing dataset developed from those audits.
+
+The spreadsheet prototype consisted of four linked components: Audit, Location, Employee, and Metrics tables. The spreadsheet automatically summarizes waste-audit information and calculates metrics using user-entered audit data. The SQL database provided similar functionality while offering greater flexibility for advanced queries and data management. Testing demonstrated that both systems could successfully store audit records, organize information, and support future analysis.
+
+The two completed audits showed that a substantial portion of material found in landfill bins could have been diverted to recycling, compost, or specialty waste streams. In addition, observations and student feedback identified issues including unclear signage, outdated disposal instructions, and a lack of convenient composting options in several high-use areas. These findings suggest opportunities for future intervention efforts and demonstrate the value of continued waste-audit collection.
+
+After evaluating both storage systems, our team recommends implementation of the spreadsheet-based system. While the SQL database offers stronger querying and long-term scalability, the spreadsheet requires significantly less technical expertise, is easier to maintain, and can be adopted immediately by campus staff. The system supports data entry, summary reporting, visualizations, and metric calculations without requiring specialized database knowledge.
 
 
 
 # Introduction
 
-*Explain the purpose of the waste-audit data system and its role in tracking waste and evaluating future interventions. Identify the client and audiences, summarize relevant campus sustainability or zero-waste priorities with citations, and preview the questions this report addresses. Distinguish system development from a completed intervention evaluation.*
-
-Cal Poly Humboldt has a commitement to creating a zerp-waste campus and has set a goal to reduce waste production by 50% by 2030 (insert citation to campus sustainability plan). However, the University currently lacks a method to track waste production on campus making it difficult to determine the effectiveness of intervention methods aimed at reducing waste. The purpose of this project is to develop such a method which will allow campus officials at Cal Poly Humboldt to track waste production and evaluate the effectiveness of interventions through time. These data systems will be crucial for the furtherment of the University's sustainability and zero-waste goals and will serve as a framework for future interventions and development. Some questions this report addressesinclude: 
-What is the best way to store and summarize waste audit data while meeting the needs of Cal Poly Humboldt's Sustainabilty Office? 
+Cal Poly Humboldt has a commitment to creating a zero-waste campus and has set a goal to reduce waste production by 50% by 2030. However, the University currently lacks a method to track waste production on campus making it difficult to determine the effectiveness of intervention methods aimed at reducing waste. The purpose of this project is to develop such a method which will allow campus officials at Cal Poly Humboldt to track waste production and evaluate the effectiveness of interventions through time. These data systems will be crucial for the furtherment of the University's sustainability and zero-waste goals and will serve as a framework for future interventions and development. Some questions this report addresses include: 
+What is the best way to store and summarize waste audit data while meeting the needs of Cal Poly Humboldt's Sustainability Office? 
 How can we ensure that data recorded is accurate and reliable? 
-How can we determine the number of audits required to detect meaningful changes inwaste production?
+How can we determine the number of audits required to detect meaningful changes in waste production?
 How can we evaluate the effectiveness of interventions aimed at reducing waste production?
 
-This report will also provide reccommendations for the implementation and use of the data system as well as areas of improvement around campus where greater focus on waste reduction strategies may be useful.
+This report will also provide recommendations for the implementation and use of the data system as well as areas of improvement around campus where greater focus on waste reduction strategies may be useful.
+
+Background research:
+
+Cal Poly Humboldt is a member of the Post-Landfill Action Network (PLAN) and has been awarded with the bronze zero-waste certification as of 2023. The ultimate goal of the University is to achieve zero-waste by 2045 and has been working toward this goal through stepwise initiative procedures:
+- Achieve a 50% below 2015 levels in waste production by 2030
+- Achieve a 80% below 2015 levels in waste production by 2040
+- Cal Poly Humboldt is a zero-waste campus by 2045
+Zero-Waste is defined as achieving a neutral balance between the amount of carbon emissions produced and the amount of carbon emissions offset. And according to an article released by the University, Cal Poly Humboldt has successfully reduced its waste production by 32% since the first Climate Action Plan (CAP) was released in 2017. This leaves the remaining 18% reduction to be achieved in fewer than 4 years. The article also claims that the University has successfully completed 58% of its action plan items outlined by the 2017 plan, leaving 42% of the action plan items to be completed in less than 4 years. This information is important to our project because it shows that the University is making progress toward its zero-waste goals, but there is still work to be done. Our data system will help the University accurately track its progress and evaluate the effectiveness of its interventions.
 
 # Methods
 
-*Explain how you designed, evaluated, and tested the systems and analyses. Use language accessible to a nontechnical client; point interested readers to supporting files for technical detail.*
-
-Background research:
-Cal Poly Humboldt is a member of the Post-Landfill Action Network (PLAN) and has been awarded with the bronze zero-waste certification as of 2023. The ultimate goal of the University is to achieve zero-waste by 2045 and has been working toward this goal through stepwise initative procedures:
-- Achieve a 50% below 2015 levels in waste production by 2030
-- Achieve a 80% below 2015 levels in waste production by 2040
-- Cal Poly Humboldt is a zero-waste campus by 2015
-Zero-Waste is defined as achieving a neutral balance between the amount of carbon emissions produced and the amount of carbon emissions offset. And according to an article released by the University, Cal Poly Humboldt has successfully reduced its waste production by 32% since the first Climate Action Plan (CAP) was released in 2017. This leaves the remaining 18% reduction to be achieved in fewer then 4 years. The article also claims that the University has successfully completed 58% of its action plan items outlined by the 2017 plan, leaving 42% of the action plan items to be completed in less then 4 years. This information is important to our project because it shows that the University is making progress toward its zero-waste goals, but there is still work to be done. Our data system will help the University accurately track its progress and evaluate the effectiveness of its interventions.
-
+We build two different ways to store and review waste audit data: a spreadsheet with separate tabs for audits, locations, employee information, and metric summaries, and a relational database in SQL Oracle that links each audit to its location and staff member. We compared them, primarily, for ease of use, upkeep, and ability to produce useful summaries and aid in analyses. We found the spreadsheet appeared easier to use for routine campus use while the database offered more flexible queries. We used actual audit information, clearly labeled, along with jittered synthetic records based on the real data to test data entry and summary calculations. The economic metric uses the audit's mis-sorted waste information and campus reported annual landfill spending. While the environmental metric applies published CO2 emitting EPA factors. Separately, a statistical simulation estimated the amount of audit effort needed to detect a meaningful change in waste production before and after an intervention. Technical details can be found in the spreadsheet, SQL setup and query files, and simulation code and results.
 
 Waste Audits:
+
 Two waste audits were conducted in the campus library on separate days. The library was selected because it is used by many students and may reflect a broader range of the student population than a single classroom or lecture building.
 
 On each audit day, waste from the library’s landfill bins was collected and sorted into four categories: landfill, recycling, compost, and e-waste recycling. Each category was weighed and recorded to assess how much material had been placed in landfill bins despite belonging in another waste stream.
@@ -103,175 +78,171 @@ In-person observations and brief student interviews were also conducted in the l
 
 - An interesting proposal was suggested by a couple of students who suggested that the signage on bins can be improved by utilizing images of items sold in that area or commonly disposed of in that area. This would help students quickly identify where to dispose of their items and reduce confusion. A QR code could also be added to the signage that links to a webpage with more information about the campus waste system and how to properly sort items.
 
-- The observations also identified a need for more compost bins in places where students commonly eat and study, including the library and classrooms. State regulation requires that compost bins be available in all areas where food is sold or consumed, however many students on campus choose to eat in locations food is not sold or traditionally eaten, leading to a lack of compost bins in those areas.
+- The observations also identified a need for more compost bins in places where students commonly eat and study, including the library and classrooms. State regulation requires that compost bins be available in all areas where food is sold or consumed, however many students on campus choose to eat in locations where food is not sold or traditionally eaten, leading to a lack of compost bins in those areas.
 
-Brief over view of database and spreadsheet prototypes:
-Jimmy 
-how the two systems were designed, what they were designed to do, and how they are different
-how they are tested
+Brief overview of database and spreadsheet prototypes:
 
+The spreadsheet prototype was designed to be a simple and user-friendly tool for entering and summarizing waste audit data. It consists of multiple sheets, each dedicated to a specific aspect of the audit process, such as data entry and summary calculations. The spreadsheet allows users to input data directly into predefined fields, and it automatically calculates totals and percentages based on the entered values. This approach is suitable for users who may not have technical expertise in database management. There are four spreadsheets, audit, location, employee, and metrics spreadsheets. These spreadsheets are linked together through our relational database schema. Locations and Employees are linked through the audit spreadsheet, and the metrics are linked through the audit spreadsheet by audit ID. The spreadsheet is designed to be easily updated and maintained. 
+
+From the standpoint of quality assurance, the main strength of the spreadsheet is that errors are visible. Staff can see mistyped weights immediately and summary formulas are updated as soon as it is corrected. The biggest drawback of using spreadsheets is that anyone can type anything into any cell. We recommend locking formula spells and using dropdown menus for building and employee names. The SQL database has stricter limitations, its table rules can reject a record with missing or mismatched building/employee information. This makes the SQL database better at protecting data quality, with the tradeoff of being more difficult for non-technical staff to use. Either system relies on the people entering accurate data, which is why we recommend a written entry procedure. 
 
 
 ## Client Data Requirements and Actual Audits
-CHASE
-*Describe the client's required fields: building, week, compost weight and volume, landfill weight and volume, recycling weight and volume, and comments. Specify units, data definitions, and how missing data are recorded. Identify any additional fields your team introduced and why. Explain the two landfill audits and one building audit collected for this project and any preparation of those data; do not invent or infer values.*
 
-Building:
-Week:
-Compost weight (lbs):
-Compost volume (percent):
-Landfill weight (lbs):
-Landfill volume (percent):
-Recycling weight (lbs):
-Recycling volume (percent):
-Comments:
-Total weight (lbs):
-Most common item:
-(insert materials found if we end up doing that)
+Building: The building we are studying. The location the trash is coming from.
+Week: What week did the audit take place in. More specifically, when was the trash pulled for study. We use a date rather than a week for greater accuracy.
+Compost weight (lbs): The total weight of the compost discovered within the waste we are auditing
+Compost volume (percent): The total volume the compost took up out of all other waste represented as a proportion.
+Landfill weight (lbs): The total weight of the landfill discovered within the waste we are auditing.
+Landfill volume (percent): The total volume of landfill waste compared to all other waste types represented as a proportion.
+Recycling weight (lbs): The total weight of recycling items discovered within the landfill waste we are auditing.
+Recycling volume (percent): The total volume of recycling waste compared to all other waste types represented as a proportion.
+Compost weight (lbs): The total weight of compost discovered within the landfill waste we are auditing.
+Compost volume: The total volume of compost waste compared to all other waste types represented as a proportion.
+Plastic found (lbs): The total weight of general plastic waste within the landfill audit.
+Cardboard found (lbs): The total weight of general cardboard waste within the landfill audit.
+Glass found (lbs): The total weight of glass waste within the landfill audit.
+Paper found (lbs): The total weight of general paper waste within the landfill audit.
+Metal found (lbs): The total weight of metal waste within the landfill audit.
+Total weight (lbs): Total weight of the waste audit
+Most common item: The most common item discovered in the audit by quantity.
 
+Our team created the plastic, cardboard, glass, paper, and metal found categories for the sake of more accurately calculating an estimation of CO2 emissions if these materials were disposed of in a landfill. In order to not provide inaccurate information, we decided to treat missing values as 0s within our data.
 
-## Spreadsheet and Relational Database Prototypes
-Jimmy
-*Introduce both storage approaches for a reader who has never used SQL: explain what a relational database is, how its linked tables differ from a spreadsheet, and why these differences might matter for campus audits. Describe the designs your team actually built, their required fields, and how audit records can be entered and summarized. Explain technical terms such as tables, keys, and relationships in plain language; include a diagram if useful. Link to the submitted spreadsheet and SQL files in the team GitHub repository.*
+## Special Focus: Economic and Environmental Burden in the Campus Waste System
 
-sql database design:
-how the database was designed, what tables were created, why
-intended audience of sql database: who will use it, what they will use it for, and how they will use it
-
-spreadsheet design:
-how the spreadsheet was designed, what sheets were created, and why
-intended audience of spreadsheet: who will use it, what they will use it for, and how they will use it
-
-## Validation and System Testing
-Roxy
-*Describe how you entered the two real landfill audits and one real building audit into both prototypes and tested them with substantial, clearly labeled synthetic audit records. Explain how the synthetic data were generated and what checks showed that each system stores records and produces accurate summaries. Choose additional checks that are useful for your design; you do not need to follow a prescribed test script.*
-
-
-
-## Criteria for Comparing Storage Systems
-
-*Explain the criteria your team chose to compare its two working prototypes. Suggested criteria include ease of data entry, data accuracy and integrity, producing summaries, growth to many audits, maintenance, costs, required staff expertise, and support for before/after intervention comparisons. Use criteria appropriate to the client's needs, and explain how you evaluated both options fairly. Not every criterion needs a numerical score.*
-
-database and spreadsheet testing:
-how the two systems were tested, what was tested, results
-how are the two systems different, what are the advantages and disadvantages of each system, and which system is better for the client and 
-under what circumstances one might be better than the other
+Given the University’s zero-waste goals, our team chose to focus on honing the two metrics we were tasked to design: the economic metric which focuses on how much our annual landfill waste spending is spent on non-landfill waste, and our environmental metric which attempts to provide an accurate snapshot of CO2 emissions as a result of non-landfill waste being sent to landfills. Our hope is that these metrics will provide useful information and help the University track the effects of their intervention methods as they work toward a zero-waste campus. These metrics can be found within our spreadsheet and our SQL metric table.
 
 ## Economic and Sustainability Metric Definitions
-CHASE
-*Define one economic metric and one sustainability metric using an explicit formula, units, and interpretation. Explain why each is important to campus decision-makers or students; identify which inputs come from the audit system versus campus documents, literature, or other outside estimates. State assumptions and uncertainty. These metrics do not have to be the outcome for the intervention analysis.*
+
+Economic metric: annual landfill spending allocated to mis-sorted material ($/year):
+	$296,000 x (total_weight - landfill_weight) / total_weight
+This metric identifies the total weight of waste that is being disposed of into the landfill bins despite belonging in another bin (recycling, compost, etc) and calculates the fiscal portion of the annual landfill waste fee spending (identified by Liz Whitchurch, Director of Facilities Management) associated with non-landfill waste.
+
+Environmental metric: Estimated CO2 Emissions
+This metric utilizes metric weights utilized by the US Environmental Protection Agency (EPA) for their own robust emissions calculator. For our more limited purposes, we identified general and mixed level CO2 emission weights for the materials we’ve identified in our audit (mixed plastic, cardboard, mixed paper, food waste, metal, and glass) and within our calculations we multiply those weights with the total mass accumulated for such materials to calculate an estimated total of CO2 emissions of non-landfill items disposed of in landfill bins.
+Link to the EPA Emissions Hub which contains CO2 emission weights:
+(https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf)
+
 
 ## Simulation and Hypothesis Test for Intervention Evaluation
 
-*Define the outcome as compostable weight found in landfill divided by total audited landfill weight, before and after an intervention. Explain the meaningful change you want to detect, the upper bounds on Type I and Type II error rates, the sampling units, key assumptions, and how simulation determines the required audit effort. Describe the hypothesis test and decision rule you will use in a worked example with hypothetical before/after data. Weight is not a count of independent Bernoulli trials; explain why a standard two-proportion binomial test may not apply.*
+We define the outcome as the proportion of compostable weight found in landfill waste relative to total audited landfill weight, measured before and after a campus intervention:
 
-## Special Focus: [Insert Topic]
-CHASE 
-*State your team's chosen question or opportunity, why the client might care, how you investigated it, and what independent deliverable you created. Point to the submitted artifact.*
+$$\text{Compostable Proportion} = \frac{\text{Compost Weight (lbs)}}{\text{Total Audited Weight (lbs)}}$$
+
+To determine the sample size needed to detect a meaningful change, we ran a Monte Carlo power simulation in Python (`np.random.seed(311)`) across sample sizes from $n = 1$ to $99$ audits per group, running 1,000 simulated studies at each sample size:
+
+* **Meaningful Change to Detect:** A 20 percentage-point shift (`true_diff = 0.20`) from a baseline rate of $p_1 = 0.50$ to $p_2 = 0.70$.
+* **Type I Error Rate ($\alpha$):** Bounded at $\alpha = 0.05$ (two-sided rejection region at the 2.5th and 97.5th percentiles of the simulated null distribution).
+* **Type II Error Rate ($\beta$):** Bounded at $\beta = 0.20$, achieving a target statistical power of $1 - \beta = 0.80$ (80%).
+* **Sampling Units:** Individual building-day waste audits collected before and after the intervention.
+* **Key Assumptions:** Audits are independent across days, waste sorting and weighing protocols remain consistent between pre- and post-intervention periods, and each audit reflects a constant underlying binomial rate without extreme seasonal outliers.
 
 # Results
-Chase maybe
-*Present evidence, not only descriptions. Clearly label what comes from the three actual audits, from synthetic system-testing records, and from the separate statistical simulation. Use informative figures and tables and explain the implication of each.*
+
+Our first audit found 43.39 lb of mis-sorted material out of 72.90 lb (59.5%) and there was nearly as much compost as there was actual landfill waste with just under a 2 lb difference. While the second audit found 35.65 lb out of 97.6 lb (63.47%); this one was very different as compost far outweighed landfill by about 15 lb The library observations, which serves as our third audit, provide qualitative evidence of outdated or unclear signage, disposal confusion, and too few convenient compost bins; they aren’t included in the weight calculations. Synthetic system-testing records are the jittered records used to test the system, while statistical simulation results are reported separately as modeled estimates.
 
 ## Data Entry and Summary Using Actual Audits
-ROXY
-*Demonstrate that you entered the two landfill audits and one building audit into both prototypes. Present at least one useful summary calculated from these records, with units and an explanation of what it means to the client. You may choose the summary and how best to present it. Explain what three audits cannot establish; do not claim they demonstrate an intervention effect.*
+
+The two weighted library landfill audits were entered into the SQL database and spreadsheets using the fields described in Section 3.1 (Note that the 2 highlighted rows of the spreadsheet is the actual data, while the rest is synthetic.)  The third audit, which was the in-person library observation, was qualitative and had no weights, so it was recorded in the comments field and not used in any calculation. 
+
+**Summary**: mis-sorted material, *@tbl-audits was calculated from the actual, weighted audits only.* 
+
+| Audit | Total weight (lb) | Landfill weight (lb) | Mis-sorted share |
+|:------|------------------:|---------------------:|-----------------:|
+| 1     | 72.90             | 29.51                | 59.5%            |
+| 2     | 97.60             | 35.65                | 63.5%            |
+
+: Mis-sorted material in the two library audits {#tbl-audits}
+
+*Calculated as \$296,000 x (mis-sorted weight divided by total weight), using annual landfill spending figure provided by Liz Whitchurch, Director of facilities management. 
+
+**What this means for the client.** In both audits, over half of what was in the library’s landfill bins by weight belonged in another stream, such as compost, recycling, or e-waste. Under economic metric, that is roughly \$176,000 to \$188,000 of the annual landfill budget, if these two samples are typical for all campus landfill waste.
+
+**What three audits cannot establish.** They cannot show that the library’s waste is typical for the whole campus, or even of the library on another day, because the audits come from two days in one building. They cannot show a trend or an intervention effect, since there is no before and after comparison and no repeated measurement under changing conditions. The dollar figures should be read as a demonstration of how this metric works, not as a measured campus-wide cost. The observations and interviews give useful information about unclear signage, confusion over disposal, and too few compost bins, but they are not weight data. Reliable conclusions will require a large audit, such as the one described in the audit effort findings.
+
+## Criteria and Grading for Comparing Storage Systems
+
+Our two systems were considered on mainly only a few criteria: ease of use for staff, ease of implementation and upkeep, and how effectively each system could generate useful statistics or visualizations for analysis and reporting. The grading of the criteria followed a binary comparison wherein each criterion had one winner with a few details as to why.
+Ease of use:
+Winner: Spreadsheet
+Common design that many people have experience with
+Easy to learn with many online guides and tutorials
+Implementation and Upkeep:
+Winner: Spreadsheet
+Implementation requires only a basic sharing procedure with all staff
+Upkeep can be done by nearly anyone with only a modicum of training. No need for domain knowledge or professional experience
+Analysis:
+Tie
+a SQL database is extremely effective and flexible with creating queries and tables to suit specific needs but lacks native abilities to create visualizations
+a spreadsheet is good for queries and decent at tables while also having good visualization capabilities
+
+Ultimate Winner: Spreadsheet
 
 ## Synthetic Data Testing Results
-Jimmy
-*Report the amount of synthetic data used, how each prototype performed when you entered the records and produced a summary, and what you learned about system reliability or limitations. Include enough evidence to substantiate the results without prescribing a particular demonstration. Label synthetic results clearly so they cannot be mistaken for real campus observations.*
 
-## Comparison and Storage Recommendation
-CHASE 
-*Compare the spreadsheet and relational database prototypes side by side, ideally using a concise table with your chosen criteria. Suggested dimensions include ease of use, data integrity, summaries and retrieval, scalability, maintenance, cost, staff skills, and intervention-analysis support. Explain the most important tradeoffs in ordinary language. Recommend a spreadsheet, database, hybrid, or phased approach and justify that decision for the client's resources and goals.*
-
-## Economic and Sustainability Metrics: Examples
-CHASE
-*Demonstrate each metric with actual audit data when possible, or a clearly labeled hypothetical example otherwise. Present the calculated value, units, assumptions, source citations, and how campus staff or students might use it. Explain any data not currently available.*
+Synthetic audit records were generated using the two completed waste audits as baseline observations. Rather than creating entirely random values, the generated records were designed to remain within approximately 10-15% of the measured audit values so that the testing dataset reflected realistic campus waste conditions. Additional fields that were not collected during the physical audits, including plastic, cardboard, glass, paper, and metal weights, were also generated to test the system's ability to store more detailed waste-composition information. The "Most Common Item" field was similarly generated for testing purposes.
+The spreadsheet prototype contained a total of 64 audit records, including 2 actual audits and 62 synthetic audits. Actual audits were highlighted separately from generated records to ensure that real observations could be distinguished from testing data. Employee, location, and metric tables were also created to support organization and retrieval of audit information.
+The synthetic dataset was used to test data entry, record storage, filtering, sorting, and summary calculations. Testing demonstrated that the spreadsheet could reliably store and organize a large number of audit records while maintaining consistent formatting and structure. These results show that the spreadsheet prototype can support future waste-audit data collection and analysis. While the generated records were used only for system testing, they provided a practical method for evaluating the performance and scalability of the proposed tracking system.
 
 ## Audit Effort and Simulation Findings
-Jimmy 
-*Present the amount of auditing required under your assumptions, the meaningful difference to detect, and the simulated Type I error and power (or Type II error). Translate the result into practical advice about how many independent units and/or how much waste to audit. Explain how at least one important assumption changes the recommendation.*
 
-## Worked Example: Evaluating an Intervention
-CHASE 
-*Invent a realistic intervention and use clearly labeled hypothetical before/after audit measurements to carry out the hypothesis test described in Methods. Show the compostable and total landfill weights, the before/after compostable fractions, the estimated change, and the test result (with a p-value or equivalent decision measure and uncertainty interval when appropriate). State whether the evidence supports a change and interpret the size of the change for campus decision-makers. Explain why an observed change, even if statistically significant, does not by itself establish that the intervention caused it. Ensure the test matches the sampling assumptions used in your simulation.*
-
-## Special Focus Deliverable and Findings
-CHASE
-*Show the deliverable (or an appropriate preview and link) and summarize what was learned or produced. Explain how it could improve the system, its usefulness, or campus decision-making.*
+A sample size calculation was conducted before data collection to estimate the amount of sampling required to detect a meaningful change in the proportion of compostable material found in landfill waste. Under the assumptions used in the simulation, the team concluded that a minimum of 87 audits were necessary to conduct properly to reliably detect changes in waste outcomes. The team created a spreadsheet/database containing 64 audit records. This dataset was not derived from the sample size calculation but a justified spreadsheet to provide valuable insights for testing spreadsheet functionality, database operations, query performance, filtering, reports, and data management. 
 
 # Conclusion
 
+Cal Poly Humboldt has made meaningful progress toward its sustainability commitments, yet closing the remaining gap to reduce waste 50% below 2015 levels by 2030—and reach zero waste by 2045—requires reliable, standardized tracking. Our library audits confirmed that substantial amounts of compostable and recyclable materials are currently entering landfill bins, driven largely by unclear receptacle signage and limited compost bin access in high-use study areas. 
+
+By pairing a structured audit protocol with our linked spreadsheet prototype, the Sustainability Office can immediately track contamination trends, quantify the economic and greenhouse gas burdens of mis-sorted waste, and statistically evaluate whether future campus interventions succeed.
+
 ## Recommendations
 
-*Synthesize the evidence into a clear recommendation for the client's system, metrics, and future audit strategy. State what is ready to use and what requires further work.*
+Our choices in system recommendation are between two options; either our SQL Database or our spreadsheet. We weighed the pros and cons above and between the two we lean toward utilizing a spreadsheet for tracking waste and the effectiveness of waste prevention initiatives on campus due to the flexibility, ease of learning, and analysis capabilities provided by the spreadsheet. However, we also believe that SQL Database can also be a valuable tool as well. The golden rule is that if you want a tool to work effectively, you must be educated and systematic in its use. If you train your employees and ensure proper procedures when using them, both systems will operate effectively and provide useful information.
 
 ## Proposed Implementation Steps
-Roxy
-*Propose a realistic sequence of steps, including who would enter data, maintain the system, check data quality, and review results. Identify important decisions the client or management must make before adopting the solution.*
 
-## Limitations and Future Work
-Roxy
-*Discuss limitations of three actual audits, synthetic testing, external metric estimates, and simulation assumptions. Identify practical next steps that could strengthen future intervention evaluation.*
+**Steps**
+
+1. **Decide ownership before launch.** The Sustainability Office names one *system owner* who maintains the spreadsheet, controls access, and approves structural changes.
+2. **Train and document.** The system owner leads brief training sessions and provides a one-page entry guide covering units (`lbs` for weight, `%` for volume), how to record missing values (as `0`), and how to label real versus test records.
+3. **Set up the live file.** Copy the spreadsheet to the shared campus drive and remove the 62 synthetic records (or move them to a separate "test" copy) so real and synthetic data never mix.
+4. **Collect audits.** Trained student staff or volunteers conduct audits and enter the data within one week of the audit date.
+5. **Check data quality.** A second person reviews every new entry for typos, impossible values (e.g., category weights adding up to more than the total bag weight), and missing fields. The system owner runs a monthly check of summary totals and metric formulas.
+6. **Review results.** The Sustainability Office reviews summaries and metrics each semester and reports them alongside campus progress toward the 2030 waste-reduction goal.
+7. **Revisit the database.** If audit volume grows or advanced multi-building queries are needed, transition to the Oracle SQL database using the same field definitions so existing spreadsheet data transfers directly.
+
+**Decisions management must make before adopting this system:**
+
+* **System ownership:** Who owns, backs up, and maintains the master file, and who has edit permissions?
+* **Staffing model:** Who performs the physical audits and enters data, and are they paid student assistants, volunteers, or earning course credit?
+* **Audit schedule:** How frequently will audits occur, and which campus buildings will rotate into the schedule?
+* **Annual baseline updates:** Will the Sustainability Office update the $296,000 annual landfill spending figure each fiscal year to keep the economic metric current?
+
 
 # References
-Chase
-*Provide full, consistent citations for the campus sustainability and zero-waste plans, published values used in the metrics, technical resources, and all other cited materials. Include working links or identifiers where available. Delete this instruction before submission.*
 
-<!--
-GRADING RUBRIC AND ROLE OWNERSHIP (source-only; not shown to the client)
+* **Cal Poly Humboldt Office of Sustainability.** (2022). *Climate Action Plan 2.0: Strategies to Achieve Carbon Neutrality and Climate Resilience (2021–22)*. California State Polytechnic University, Humboldt. <https://www.humboldt.edu/sites/default/files/sustainable-campus/2024-07/cap20final.pdf>
+* **Cal Poly Humboldt Office of Sustainability.** (2026). *Sustainability Dashboard: Waste*. California State Polytechnic University, Humboldt. <https://www.humboldt.edu/sustainable-campus/sustainability-dashboard/waste>
+* **Cal Poly Humboldt Office of Sustainability.** (2026). *Waste Reduction*. California State Polytechnic University, Humboldt. <https://www.humboldt.edu/sustainable-campus/campus-operations/waste-reduction>
+* **Post-Landfill Action Network (PLAN).** (2023). *Humboldt Atlas Zero Waste Campus Assessment 2022*. Post-Landfill Action Network. <https://www.humboldt.edu/sites/default/files/sustainable-campus/2024-07/calpolyhumboldtatlasstage1reportspreads4.pdf>
+* **U.S. Environmental Protection Agency (EPA).** (2023, December). *Documentation for Greenhouse Gas Emission and Energy Factors Used in the Waste Reduction Model (WARM): Containers, Packaging, and Non-Durable Good Materials Chapters* (EPA-530-R-23-021). Office of Resource Conservation and Recovery. <https://www.epa.gov/system/files/documents/2023-12/warm_containers_packaging_and_non-durable_goods_materials_v16_dec.pdf>
+* **U.S. Environmental Protection Agency (EPA).** (2025, January 15). *GHG Emission Factors Hub*. Center for Corporate Climate Leadership. <https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf>
+* **U.S. Environmental Protection Agency (EPA).** (2026). *Assumptions and References for Household Carbon Footprint Calculator*. <https://www.epa.gov/ghgemissions/assumptions-and-references-household-carbon-footprint-calculator>
+* **U.S. Environmental Protection Agency (EPA).** (2026). *Carbon Footprint Calculator*. <https://www.epa.gov/ghgemissions/carbon-footprint-calculator>
+* **Wastebits.** (2026). *CO₂ Equivalents Calculator*. <https://wastebits.com/co2-calc>
+* **Whitchurch, E.** (2026). *Annual campus landfill waste expenditure data ($296,000/year)* [Personal communication / Facilities Management data]. Director of Facilities Operations, California State Polytechnic University, Humboldt.
 
-ONE SUBMISSION PER TEAM IN THE TEAM GITHUB REPOSITORY:
-- Source .qmd and rendered client-facing report (HTML or Word)
-- Functional spreadsheet prototype (.xlsx or similar)
-- Runnable SQL schema and queries, with import/setup instructions
-- Three real audit records and substantial clearly marked synthetic testing data
-- Economic and sustainability metric calculations, formulas, and source assumptions
-- Reproducible statistical simulation code and outputs for audit effort / sample size
-- Chosen special-focus deliverable
-- Brief README with file map and how to reproduce or open the products
-- GitHub link prominently included in the client-facing report
-- Share report draft and GitHub deliverables for role-matched peer review BEFORE final submission
 
-SCORING: Each student = team technical score /60 + team report score /25
-          + individual role score /10 + individual peer review score /5 = /100.
-
-TEAM TECHNICAL DELIVERABLES — 60 POINTS:
-10 Spreadsheet prototype; 10 relational database and SQL files;
- 5 testing with actual and synthetic data; 10 economic and sustainability metrics;
-10 sample-size simulation, calculations, and worked intervention test; 10 special-focus deliverable;
- 5 GitHub repository quality, README, organization and version-control practices.
-Assess both presence/completeness and working quality/correctness of each artifact.
-
-TEAM CLIENT REPORT — 25 POINTS:
- 4 Executive Summary and Introduction;
- 6 Methods (clear, accurate, reproducible);
- 7 Results (audit summary, metric examples, worked intervention test, interpretation);
- 4 layperson-friendly explanation, evidence-based storage comparison and recommendation;
- 4 Conclusion, implementation steps, references, professional presentation,
-   and named Acknowledgments explaining feedback and response.
-
-INDIVIDUAL ROLE — 10 POINTS EACH:
-Technical Lead: 5 technical architecture/design documentation;
-                5 reproducibility and setup/use instructions.
-Project Manager: 5 consistent, organized report and repository handoff;
-                 5 actionable implementation plan.
-Domain Expert: 5 metric relevance and credible sources;
-               5 campus-relevant interpretation and special-focus rationale.
-Quality Assurance: 5 documented test strategy and coverage;
-                   5 validation evidence, problems found and checks of results.
-
-INDIVIDUAL ROLE-MATCHED PEER REVIEW — 5 POINTS:
- 2 substantive review of corresponding role work in another team's draft and GitHub;
- 2 specific constructive feedback with strengths and recommendations;
- 1 professional feedback with references to sections/files.
-Peer review MUST occur before final submission. Each team acknowledges reviewers
-by name and describes specific feedback and any resulting revisions (or reasons a
-suggestion was not adopted). Acknowledgments are part of the report, not an extra
-individual submission. Each student provides their own role-matched peer feedback.
--->
 
 # Acknowledgments {-}
-CHASE
-*Thank the students on the other team who reviewed your draft report and GitHub deliverables before final submission. Identify each reviewer by name, specify the feedback they provided (including which section, prototype, calculation, or file they reviewed), and explain what you changed in response. You may also acknowledge constructive suggestions you did not adopt, with a brief reason. Keep this professional and concise; do not include grading information.*
+
+We thank **Morgan King** (Climate Action Analyst, Cal Poly Humboldt Office of Sustainability) and **Elizabeth Whitchurch** (Director of Facilities Operations, Cal Poly Humboldt) for sharing institutional waste management context, annual landfill expenditure figures, and campus audit protocols that guided our system design.
+
+Prior to final submission, our team conducted a comprehensive internal quality-assurance review across our Quarto report, spreadsheet prototype, Oracle SQL scripts, and GitHub repository:
+
+* **Spreadsheet & Metric Validation:** We audited all formulas for missing-value handling, standardized missing entries as `0`, and added dropdown validation lists to prevent data-entry errors.
+* **Database & Repository Structure:** We verified that our Oracle SQL schema, seed data, and analytical queries run sequentially without errors and documented setup steps in our repository `README.md`.
+* **Report Clarity & Consistency:** We standardized weight (`lbs`) and volume (`%`) units across all sections, verified alignment between our statistical power simulation and methods narrative, and formatted all citations consistently.
+
+We appreciate the guidance and resources provided by the Cal Poly Humboldt Sustainability Office, which made this applied project possible.

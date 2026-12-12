@@ -121,6 +121,7 @@ TEAM ROLES:
     Deliverables: 
       * Financial and Environmental metrics
       * Final Report
+      * Background information
 
 
 PROJECT PROCESS
