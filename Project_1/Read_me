@@ -1,19 +1,133 @@
-The Wise Ones
-Members: Jimmy Wee Sit, Strawberry Orr, Chase Ervin, Roxylynn Roach
+THE WISE ONES
 
-- Environmental impact:
-    - https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf
-        - the US Environmental Protection Agency developed a calculator to estimate emissions based of waste
-        - using their metric weights I developed a more generalized formula for calculating CO2 emissions (table 9)
-            - emissions are given in metric tons/short tons. this isn't useful for us. to convert to lbs: multiply evert metric weight by 2204.62/2000 = 1.10231
-        - 0.0220462(mixed plastic lbs) x 1.10231(cardboard lbs) x 0.9870559(mixed paper lbs) x 0.7495708(food waste lbs) x 0.0220462 (metal lbs) 
-        x 0.0220462(glass lbs)
+Team Members
+-------------
+Jimmy Wee Sit
+Strawberry Orr
+Chase Ervin
+Roxylynn Roach
 
 
-- Economic impact:
-    - As per Liz Whitchurch, the campus spends roughly $296,000 annually on landfill waste fees while recycling costs only $40,000 
-        and food waste costs $13,500 
-    - We may be interested in how much of the landfill waste fee is attributed to waste that is being 
-        disposed of into the landfill bins despite belonging in another bin (recycling, compost, etc)
-    - 296000 x (total_waste_lbs - landfill_lbs) / (total_waste_lbs)
+Repository Structure
+--------------------
 
+Data/
+- audit_create.sql
+  Creates the SQL database schema.
+
+- audit_populate.sql
+  Populates the database with waste audit records and supporting tables.
+
+- spreadsheet_prototype.xlsx
+  Spreadsheet prototype used for data entry, metric calculations, and analysis.
+
+Analysis/
+- SampleSizeCalculation.ipynb
+  Statistical simulation used to estimate audit effort and sample-size requirements.
+
+Report/
+- waste_report.qmd
+  Quarto source file for the final report.
+
+- waste_report.html
+  Rendered report.
+
+
+How To Reproduce The Project
+----------------------------
+
+Spreadsheet Prototype
+
+1. Open spreadsheet_prototype.xlsx.
+2. Navigate to the Audit sheet.
+3. Enter audit information including:
+   - Employee ID
+   - Date
+   - Location
+   - Landfill weight
+   - Recycling weight
+   - Compost weight
+   - Material categories
+4. Summary metrics update automatically.
+
+SQL Database
+
+1. Run audit_create.sql.
+2. Run audit_populate.sql.
+3. Execute the provided SQL queries to retrieve audit summaries and trends.
+
+Sample Size Analysis
+
+1. Open SampleSizeCalculation.ipynb.
+2. Run all notebook cells in order.
+3. Review the generated simulation output and sample-size recommendations.
+
+
+Environmental Impact Metric
+---------------------------
+
+Source:
+EPA Greenhouse Gas Emission Factors Hub
+
+https://www.epa.gov/system/files/documents/2025-01/ghg-emission-factors-hub-2025.pdf
+
+The environmental metric estimates CO2 emissions associated with non-landfill materials being improperly disposed of in landfill bins.
+
+EPA emission factors are reported in metric tons per short ton.
+
+Conversion used:
+
+2204.62 / 2000 = 1.10231
+
+Material categories included:
+
+- Mixed Plastic
+- Cardboard
+- Mixed Paper
+- Food Waste
+- Metal
+- Glass
+
+Environmental Impact Formula
+
+Estimated CO2 Emissions =
+(0.0220462 × plastic_lbs) +
+(1.10231 × cardboard_lbs) +
+(0.9870559 × paper_lbs) +
+(0.7495708 × food_waste_lbs) +
+(0.0220462 × metal_lbs) +
+(0.0220462 × glass_lbs)
+
+The result provides an estimate of CO2 emissions associated with mis-sorted materials.
+
+
+Economic Impact Metric
+----------------------
+
+Source:
+Annual landfill cost estimate provided by Liz Whitchurch.
+
+Annual landfill disposal cost:
+$296,000
+
+The economic metric estimates how much landfill spending is associated with materials that should have been diverted to recycling, compost, or specialty waste streams.
+
+Formula:
+
+296000 × ((total_waste_lbs - landfill_lbs) / total_waste_lbs)
+
+Where:
+
+total_waste_lbs = total audited waste weight
+landfill_lbs = correctly sorted landfill waste
+
+Higher values indicate more landfill funds are being spent on mis-sorted material.
+
+
+Data Notes
+----------
+
+- Two audit records represent actual campus waste audits.
+- Remaining records were generated for system testing.
+- Synthetic records were generated within approximately 10-15% of observed audit values.
+- Synthetic records should not be interpreted as actual campus observations.
