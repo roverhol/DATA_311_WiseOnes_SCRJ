@@ -18,7 +18,6 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-# Survey responses are appended to this Excel file (created next to this script).
 RESPONSES_FILE = Path(__file__).parent / "survey_responses.xlsx"
 
 st.set_page_config(
@@ -43,11 +42,10 @@ section = st.sidebar.radio("Go to", SECTIONS)
 
 
 # ---------------------------------------------------------------------------
-# Data loading (same idea as the pandas example in simple-app.py)
+# Data loading
 # ---------------------------------------------------------------------------
 @st.cache_data
 def load_population():
-    # TODO: swap in the full cleaned population file when it's ready
     return pd.read_csv("population_addresses_validated_test_100.csv")
 
 
@@ -211,9 +209,7 @@ def render_transportation():
     st.caption("The 2025-26 report counts trips of 1.5 miles or less as walking/biking/transit distance.")
 
 
-# ---------------------------------------------------------------------------
-# SURVEY (branching paths follow the Appendix of the 2025-26 Commuter Report)
-# ---------------------------------------------------------------------------
+
 MODES = [
     "Walking (I live on-campus)",
     "Walking (I live off-campus)",
@@ -270,9 +266,9 @@ def response_to_row(r):
         "barrier": r["barrier"],
         "comment": r["comment"],
     }
-    for mode in MODES:  # one column per mode, % of trips (0 if not chosen)
+    for mode in MODES:  
         row[f"pct: {mode}"] = r["mode_mix"].get(mode, 0)
-    for res in RESOURCES:  # one column per resource
+    for res in RESOURCES:  
         row[f"resource: {res}"] = r["resources"].get(res)
     return row
 
@@ -285,7 +281,7 @@ def save_response(r):
             new = pd.concat([pd.read_excel(RESPONSES_FILE), new], ignore_index=True)
         new.to_excel(RESPONSES_FILE, index=False)
         return True
-    except Exception as e:  # e.g. file open in Excel, or openpyxl missing
+    except Exception as e: 
         st.error(f"Could not save to {RESPONSES_FILE.name}: {e}")
         return False
 
@@ -437,7 +433,7 @@ def render_survey():
         index=None,
     )
     barrier = None
-    if backup and backup != "I have no other option":  # only ask if they have a backup
+    if backup and backup != "I have no other option": 
         barrier = st.radio(
             "What prevents you from using that mode more often?",
             ["Travel time", "Affordability", "Flexibility", "Safety", "Comfort", "Convenience"],
@@ -476,15 +472,11 @@ def render_survey():
             with st.expander("Your full responses", expanded=True):
                 show_summary(st.session_state["last_response"])
 
-    # Optional: quick chart of the answer they just gave, like the template's plot
     if mix and total == 100:
         st.subheader("Your commute mix")
         st.bar_chart(pd.Series(mix, name="Percent of trips"))
 
 
-# ---------------------------------------------------------------------------
-# EXPLORE DATA (pandas + plotly, like simple-app.py)
-# ---------------------------------------------------------------------------
 def render_data():
     st.title("Explore Data")
     st.caption("Sample of 100 addresses from students and other campus community members (test file). TODO: use the full cleaned data.")
@@ -502,7 +494,6 @@ def render_data():
 
     st.subheader("Where students live now")
     located = df.dropna(subset=["current_lat", "current_lon"])
-    # Campus marker (Cal Poly Humboldt, Arcata) in red; student addresses in blue
     points = located[["current_lat", "current_lon"]].rename(
         columns={"current_lat": "lat", "current_lon": "lon"}
     )
